@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BAES INDUSTRY | Enterprise AI Platform</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="stylesheet" href="diseño_IA.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+  <style>body { box-sizing: border-box; }</style>
+  
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="app-container"><!-- Mobile Overlay -->
+   <div class="mobile-overlay" id="mobileOverlay"></div><!-- Sidebar Navigation -->
+   <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+     <div class="logo-container">
+      <div class="logo-icon">
+       <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z" /> <path d="M2 17l10 5 10-5" /> <path d="M2 12l10 5 10-5" />
+       </svg>
+      </div>
+      <div class="logo-text"><span class="company">BAES INDUSTRY</span> <span class="tagline">Enterprise AI</span>
+      </div>
+     </div><button class="sidebar-toggle" id="sidebarToggle">
+      <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6" />
+      </svg></button>
+    </div>
+    <nav class="nav-menu">
+     <div class="nav-item active" data-section="dashboard">
+      <svg class="nav-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" /> <rect x="14" y="3" width="7" height="5" /> <rect x="14" y="12" width="7" height="9" /> <rect x="3" y="16" width="7" height="5" />
+      </svg><span class="nav-label">Dashboard</span>
+     </div>
+     <div class="nav-item" data-section="financial">
+      <svg class="nav-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23" /> <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+      </svg><span class="nav-label">Analisis Financiero</span>
+     </div>
+     <div class="nav-item" data-section="strategies">
+      <svg class="nav-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2" /> <polyline points="2 17 12 22 22 17" /> <polyline points="2 12 12 17 22 12" />
+      </svg><span class="nav-label">Estrategias</span>
+     </div>
+     <div class="nav-item" data-section="risks">
+      <svg class="nav-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /> <line x1="12" y1="9" x2="12" y2="13" /> <line x1="12" y1="17" x2="12.01" y2="17" />
+      </svg><span class="nav-label">Riesgos</span>
+     </div>
+    </nav>
+    <div class="sidebar-footer">
+     <div class="ai-status">
+      <div class="status-indicator"></div><span class="status-text">IA Activa</span>
+     </div>
+    </div>
+   </aside><!-- Main Content -->
+   <main class="main-content"><!-- Top Header -->
+    <header class="top-header">
+     <div style="display: flex; align-items: center;"><button class="mobile-menu-btn" id="mobileMenuBtn">
+       <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12" /> <line x1="3" y1="6" x2="21" y2="6" /> <line x1="3" y1="18" x2="21" y2="18" />
+       </svg></button>
+      <div class="header-left">
+       <h1 id="dashboardTitle">Centro de Comando Empresarial</h1>
+       <p>Inteligencia Artificial para la toma de decisiones estrategicas</p>
+      </div>
+     </div>
+     <div class="header-right">
+      <div class="search-box">
+       <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8" /> <line x1="21" y1="21" x2="16.65" y2="16.65" />
+       </svg><input type="text" placeholder="Buscar analisis, reportes...">
+      </div><button class="header-btn">
+       <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /> <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+       </svg><span class="notification-badge">3</span> </button> <button class="header-btn">
+       <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3" /> <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+       </svg></button>
+      <div class="user-avatar">
+       AI
+      </div>
+     </div>
+    </header><!-- Content Area -->
+    <div class="content-area"><!-- Dashboard Section -->
+     <section class="section active" id="dashboard"><!-- Metrics Grid -->
+      <div class="metrics-grid">
+       <div class="metric-card">
+        <div class="metric-header">
+         <div class="metric-icon">
+          <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23" /> <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          </svg>
+         </div>
+         <div class="metric-trend positive">
+          <svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+          </svg> +12.5%
+         </div>
+        </div>
+        <div class="metric-value" id="revenueValue">
+         $2,847,320
+        </div>
+        <div class="metric-label">
+         Ingresos Totales
+        </div>
+       </div>
+       <div class="metric-card">
+        <div class="metric-header">
+         <div class="metric-icon">
+          <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+         </div>
+         <div class="metric-trend negative">
+          <svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6" />
+          </svg> -3.2%
+         </div>
+        </div>
+        <div class="metric-value" id="expensesValue">
+         $1,234,560
+        </div>
+        <div class="metric-label">
+         Gastos Operativos
+        </div>
+       </div>
+       <div class="metric-card">
+        <div class="metric-header">
+         <div class="metric-icon">
+          <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+          </svg>
+         </div>
+         <div class="metric-trend positive">
+          <svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+          </svg> +24.8%
+         </div>
+        </div>
+        <div class="metric-value" id="profitValue">
+         $1,612,760
+        </div>
+        <div class="metric-label">
+         Utilidad Neta
+        </div>
+       </div>
+       <div class="metric-card">
+        <div class="metric-header">
+         <div class="metric-icon">
+          <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M23 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+         </div>
+         <div class="metric-trend positive">
+          <svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+          </svg> +8.3%
+         </div>
+        </div>
+        <div class="metric-value">
+         1,247
+        </div>
+        <div class="metric-label">
+         Clientes Activos
+        </div>
+       </div>
+      </div><!-- Charts Row -->
+      <div class="charts-row">
+       <div class="chart-card">
+        <div class="chart-header">
+         <h3 class="chart-title">Rendimiento Financiero</h3>
+         <div class="chart-filter"><button class="filter-btn active">Mes</button> <button class="filter-btn">Trimestre</button> <button class="filter-btn">Año</button>
+         </div>
+        </div>
+        <div class="chart-container">
+         <canvas id="mainChart"></canvas>
+        </div>
+       </div>
+       <div class="chart-card">
+        <div class="chart-header">
+         <h3 class="chart-title">KPIs Principales</h3>
+        </div>
+        <div class="kpi-list">
+         <div class="kpi-item">
+          <div class="kpi-progress">
+           <svg width="56" height="56" viewbox="0 0 56 56"><circle class="kpi-progress-bg" cx="28" cy="28" r="24" /> <circle class="kpi-progress-bar" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="30.16" />
+           </svg><span class="kpi-progress-text">80%</span>
+          </div>
+          <div class="kpi-info">
+           <h4>ROI Marketing</h4>
+           <p>Meta: 75%</p>
+          </div>
+         </div>
+         <div class="kpi-item">
+          <div class="kpi-progress">
+           <svg width="56" height="56" viewbox="0 0 56 56"><circle class="kpi-progress-bg" cx="28" cy="28" r="24" /> <circle class="kpi-progress-bar" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="52.78" />
+           </svg><span class="kpi-progress-text">65%</span>
+          </div>
+          <div class="kpi-info">
+           <h4>Conversion Rate</h4>
+           <p>Meta: 70%</p>
+          </div>
+         </div>
+         <div class="kpi-item">
+          <div class="kpi-progress">
+           <svg width="56" height="56" viewbox="0 0 56 56"><circle class="kpi-progress-bg" cx="28" cy="28" r="24" /> <circle class="kpi-progress-bar" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="15.08" />
+           </svg><span class="kpi-progress-text">90%</span>
+          </div>
+          <div class="kpi-info">
+           <h4>Satisfaccion Cliente</h4>
+           <p>Meta: 85%</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Alerts Section -->
+      <div class="alerts-section">
+       <div class="section-header">
+        <h3 class="section-title">Alertas Inteligentes</h3><button class="view-all-btn">Ver todas</button>
+       </div>
+       <div class="alerts-list">
+        <div class="alert-item">
+         <div class="alert-icon">
+          <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+          </svg>
+         </div>
+         <div class="alert-content">
+          <h4 class="alert-title">Oportunidad de crecimiento detectada</h4>
+          <p class="alert-desc">El analisis de mercado indica un incremento del 23% en la demanda del sector tecnologico. Considere expandir operaciones.</p>
+         </div><span class="alert-time">Hace 2h</span>
+        </div>
+        <div class="alert-item warning">
+         <div class="alert-icon">
+          <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /> <line x1="12" y1="9" x2="12" y2="13" /> <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+         </div>
+         <div class="alert-content">
+          <h4 class="alert-title">Revision de costos operativos recomendada</h4>
+          <p class="alert-desc">Los gastos administrativos han aumentado un 8% respecto al mes anterior. Se sugiere auditar procesos.</p>
+         </div><span class="alert-time">Hace 5h</span>
+        </div>
+        <div class="alert-item critical">
+         <div class="alert-icon">
+          <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <line x1="12" y1="8" x2="12" y2="12" /> <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+         </div>
+         <div class="alert-content">
+          <h4 class="alert-title">Atencion: Flujo de caja proyectado</h4>
+          <p class="alert-desc">Las proyecciones indican tension en el flujo de caja para el proximo trimestre. Accion inmediata requerida.</p>
+         </div><span class="alert-time">Hace 1d</span>
+        </div>
+       </div>
+      </div>
+     </section><!-- Financial Analysis Section -->
+     <section class="section" id="financial">
+      <div class="analysis-container">
+       <div class="form-card">
+        <div class="form-header">
+         <h3>Analisis Financiero</h3>
+         <p>Ingrese los datos para obtener proyecciones y recomendaciones</p>
+        </div>
+        <form id="financialForm">
+         <div class="form-row">
+          <div class="form-group"><label for="monthlyRevenue">Ingresos Mensuales ($)</label> <input type="number" id="monthlyRevenue" class="form-input" placeholder="Ej: 500000">
+          </div>
+          <div class="form-group"><label for="monthlyExpenses">Gastos Mensuales ($)</label> <input type="number" id="monthlyExpenses" class="form-input" placeholder="Ej: 350000">
+          </div>
+         </div>
+         <div class="form-row">
+          <div class="form-group"><label for="fixedCosts">Costos Fijos ($)</label> <input type="number" id="fixedCosts" class="form-input" placeholder="Ej: 100000">
+          </div>
+          <div class="form-group"><label for="variableCosts">Costos Variables ($)</label> <input type="number" id="variableCosts" class="form-input" placeholder="Ej: 150000">
+          </div>
+         </div>
+         <div class="form-row">
+          <div class="form-group"><label for="currentDebt">Deuda Actual ($)</label> <input type="number" id="currentDebt" class="form-input" placeholder="Ej: 200000">
+          </div>
+          <div class="form-group"><label for="growthTarget">Meta de Crecimiento (%)</label> <input type="number" id="growthTarget" class="form-input" placeholder="Ej: 15">
+          </div>
+         </div><button type="submit" class="primary-btn">
+          <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+          </svg> Analizar con IA </button>
+        </form>
+       </div>
+       <div class="results-card" id="resultsCard">
+        <div class="results-header">
+         <div class="results-icon">
+          <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /> <polyline points="3.27 6.96 12 12.01 20.73 6.96" /> <line x1="12" y1="22.08" x2="12" y2="12" />
+          </svg>
+         </div>
+         <div class="results-title">
+          <h3>Resultados del Analisis</h3>
+          <p>Generado por BAES AI</p>
+         </div>
+        </div>
+        <div class="results-content" id="resultsContent">
+         <div class="placeholder-results">
+          <div class="placeholder-icon">
+           <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <line x1="12" y1="17" x2="12.01" y2="17" />
+           </svg>
+          </div>
+          <h4>Complete el formulario</h4>
+          <p>Ingrese sus datos financieros para obtener un analisis personalizado con recomendaciones de la IA</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Strategies Section -->
+     <section class="section" id="strategies">
+      <div class="strategies-container">
+       <div class="sector-selector">
+        <h3 class="selector-title">Seleccione su Sector</h3>
+        <div class="sector-list">
+         <div class="sector-item active" data-sector="technology">
+          <div class="sector-icon">
+           <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2" /> <line x1="8" y1="21" x2="16" y2="21" /> <line x1="12" y1="17" x2="12" y2="21" />
+           </svg>
+          </div><span class="sector-name">Tecnologia</span>
+         </div>
+         <div class="sector-item" data-sector="retail">
+          <div class="sector-icon">
+           <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1" /> <circle cx="20" cy="21" r="1" /> <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+           </svg>
+          </div><span class="sector-name">Retail</span>
+         </div>
+         <div class="sector-item" data-sector="manufacturing">
+          <div class="sector-icon">
+           <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+           </svg>
+          </div><span class="sector-name">Manufactura</span>
+         </div>
+         <div class="sector-item" data-sector="services">
+          <div class="sector-icon">
+           <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M23 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+           </svg>
+          </div><span class="sector-name">Servicios</span>
+         </div>
+         <div class="sector-item" data-sector="finance">
+          <div class="sector-icon">
+           <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23" /> <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+           </svg>
+          </div><span class="sector-name">Finanzas</span>
+         </div>
+        </div>
+       </div>
+       <div class="strategies-panel">
+        <div class="panel-header">
+         <div class="panel-title">
+          <div class="panel-title-icon">
+           <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+           </svg>
+          </div>
+          <div class="panel-title-text">
+           <h3 id="sectorTitle">Estrategias para Tecnologia</h3>
+           <p>Recomendaciones personalizadas por IA</p>
+          </div>
+         </div>
+        </div>
+        <div class="strategies-grid" id="strategiesGrid"><!-- Strategies will be loaded dynamically -->
+        </div>
+       </div>
+      </div>
+     </section><!-- Risks Section -->
+     <section class="section" id="risks">
+      <div class="risks-container">
+       <div class="risks-panel">
+        <div class="risks-header">
+         <div class="risks-icon danger">
+          <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /> <line x1="12" y1="9" x2="12" y2="13" /> <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+         </div>
+         <div class="risks-title">
+          <h3>Riesgos Identificados</h3>
+          <p>Analisis automatizado de amenazas</p>
+         </div>
+        </div>
+        <div class="risk-list">
+         <div class="risk-item">
+          <div class="risk-level high">
+           ALT
+          </div>
+          <div class="risk-content">
+           <h4>Dependencia de proveedores clave</h4>
+           <p>El 70% de materias primas proviene de un solo proveedor. Se recomienda diversificacion inmediata.</p>
+          </div>
+         </div>
+         <div class="risk-item">
+          <div class="risk-level medium">
+           MED
+          </div>
+          <div class="risk-content">
+           <h4>Fluctuacion cambiaria</h4>
+           <p>Exposicion al tipo de cambio USD/MXN podria afectar margenes en un 15% ante variaciones del 5%.</p>
+          </div>
+         </div>
+         <div class="risk-item">
+          <div class="risk-level low">
+           BAJ
+          </div>
+          <div class="risk-content">
+           <h4>Rotacion de personal</h4>
+           <p>Tasa de rotacion del 8% anual. Dentro de parametros aceptables pero monitoreado.</p>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="risks-panel">
+        <div class="risks-header">
+         <div class="risks-icon success">
+          <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18" /> <polyline points="17 6 23 6 23 12" />
+          </svg>
+         </div>
+         <div class="risks-title">
+          <h3>Oportunidades Detectadas</h3>
+          <p>Areas de crecimiento potencial</p>
+         </div>
+        </div>
+        <div class="risk-list">
+         <div class="opportunity-item">
+          <div class="opportunity-icon">
+           <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <line x1="2" y1="12" x2="22" y2="12" /> <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+           </svg>
+          </div>
+          <div class="opportunity-content">
+           <h4>Expansion a mercados latinoamericanos</h4>
+           <p>Demanda creciente del 35% en Colombia y Peru. Condiciones favorables para entrada.</p><span class="opportunity-potential">Potencial: +$2.4M anuales</span>
+          </div>
+         </div>
+         <div class="opportunity-item">
+          <div class="opportunity-icon">
+           <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+           </svg>
+          </div>
+          <div class="opportunity-content">
+           <h4>Automatizacion de procesos</h4>
+           <p>Implementacion de RPA puede reducir costos operativos en 25% en 12 meses.</p><span class="opportunity-potential">Ahorro: $850K anuales</span>
+          </div>
+         </div>
+         <div class="opportunity-item">
+          <div class="opportunity-icon">
+           <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /> <polyline points="3.27 6.96 12 12.01 20.73 6.96" /> <line x1="12" y1="22.08" x2="12" y2="12" />
+           </svg>
+          </div>
+          <div class="opportunity-content">
+           <h4>Diversificacion de productos</h4>
+           <p>Linea de productos complementarios con demanda validada en focus groups.</p><span class="opportunity-potential">Potencial: +$1.8M anuales</span>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Strategic Recommendations -->
+      <div class="recommendations-section">
+       <div class="recommendations-panel">
+        <div class="recommendations-header">
+         <div class="recommendations-icon">
+          <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+         </div>
+         <div class="recommendations-title">
+          <h3>Recomendaciones Estrategicas</h3>
+          <p>Plan de accion generado por BAES AI</p>
+         </div>
+        </div>
+        <div class="recommendations-grid">
+         <div class="recommendation-card">
+          <div class="recommendation-number">
+           1
+          </div>
+          <p class="recommendation-text">Iniciar proceso de seleccion de proveedores alternativos en los proximos 30 dias para reducir dependencia critica.</p>
+         </div>
+         <div class="recommendation-card">
+          <div class="recommendation-number">
+           2
+          </div>
+          <p class="recommendation-text">Implementar instrumentos de cobertura cambiaria para proteger margenes ante volatilidad del tipo de cambio.</p>
+         </div>
+         <div class="recommendation-card">
+          <div class="recommendation-number">
+           3
+          </div>
+          <p class="recommendation-text">Elaborar estudio de factibilidad para expansion a Colombia como mercado prioritario en Q2.</p>
+         </div>
+         <div class="recommendation-card">
+          <div class="recommendation-number">
+           4
+          </div>
+          <p class="recommendation-text">Evaluar soluciones de RPA para procesos administrativos con ROI proyectado en 8 meses.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section>
+    </div>
+   </main>
+  </div>
+  <script>
+        /* ============================================
+           BAES INDUSTRY ENTERPRISE AI - MAIN SCRIPT
+           ============================================ */
+
+        // Default configuration for the application
+        const defaultConfig = {
+            company_name: 'BAES INDUSTRY',
+            dashboard_title: 'Centro de Comando Empresarial',
+            background_color: '#0a0a0f',
+            surface_color: '#1a1425',
+            text_color: '#ffffff',
+            primary_action_color: '#00d4aa',
+            secondary_action_color: '#3d2a5c',
+            font_family: 'Inter',
+            font_size: 14
+        };
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange: async (config) => {
+                    // Update dashboard title
+                    const titleEl = document.getElementById('dashboardTitle');
+                    if (titleEl) {
+                        titleEl.textContent = config.dashboard_title || defaultConfig.dashboard_title;
+                    }
+
+                    // Update company name in logo
+                    const companyEl = document.querySelector('.company');
+                    if (companyEl) {
+                        companyEl.textContent = config.company_name || defaultConfig.company_name;
+                    }
+
+                    // Apply colors
+                    const root = document.documentElement;
+                    root.style.setProperty('--primary-black', config.background_color || defaultConfig.background_color);
+                    root.style.setProperty('--purple-dark', config.surface_color || defaultConfig.surface_color);
+                    root.style.setProperty('--text-primary', config.text_color || defaultConfig.text_color);
+                    root.style.setProperty('--aquamarine', config.primary_action_color || defaultConfig.primary_action_color);
+                    root.style.setProperty('--purple-light', config.secondary_action_color || defaultConfig.secondary_action_color);
+
+                    // Apply font
+                    const fontFamily = config.font_family || defaultConfig.font_family;
+                    document.body.style.fontFamily = `${fontFamily}, -apple-system, BlinkMacSystemFont, sans-serif`;
+
+                    // Apply font size scaling
+                    const baseSize = config.font_size || defaultConfig.font_size;
+                    root.style.setProperty('--base-font-size', `${baseSize}px`);
+                },
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => window.elementSdk.setConfig({ background_color: value })
+                        },
+                        {
+                            get: () => config.surface_color || defaultConfig.surface_color,
+                            set: (value) => window.elementSdk.setConfig({ surface_color: value })
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => window.elementSdk.setConfig({ text_color: value })
+                        },
+                        {
+                            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                            set: (value) => window.elementSdk.setConfig({ primary_action_color: value })
+                        },
+                        {
+                            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                            set: (value) => window.elementSdk.setConfig({ secondary_action_color: value })
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: {
+                        get: () => config.font_family || defaultConfig.font_family,
+                        set: (value) => window.elementSdk.setConfig({ font_family: value })
+                    },
+                    fontSizeable: {
+                        get: () => config.font_size || defaultConfig.font_size,
+                        set: (value) => window.elementSdk.setConfig({ font_size: value })
+                    }
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ['company_name', config.company_name || defaultConfig.company_name],
+                    ['dashboard_title', config.dashboard_title || defaultConfig.dashboard_title]
+                ])
+            });
+        }
+
+        /* ============================================
+           NAVIGATION MANAGEMENT
+           ============================================ */
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('.section');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        // Navigation click handler
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const sectionId = item.dataset.section;
+                
+                // Update active nav item
+                navItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+                
+                // Show corresponding section
+                sections.forEach(section => section.classList.remove('active'));
+                document.getElementById(sectionId).classList.add('active');
+                
+                // Close mobile menu
+                sidebar.classList.remove('mobile-open');
+                mobileOverlay.classList.remove('active');
+            });
+        });
+
+        // Sidebar toggle
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+        });
+
+        // Mobile menu toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('mobile-open');
+            mobileOverlay.classList.toggle('active');
+        });
+
+        mobileOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('mobile-open');
+            mobileOverlay.classList.remove('active');
+        });
+
+        /* ============================================
+           CHART RENDERING - CANVAS API
+           ============================================ */
+        function drawMainChart() {
+            const canvas = document.getElementById('mainChart');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.parentElement.getBoundingClientRect();
+            
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            
+            const width = canvas.width;
+            const height = canvas.height;
+            const padding = 50;
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, width, height);
+            
+            // Data points
+            const revenueData = [180, 220, 190, 280, 250, 320, 290, 350, 310, 380, 340, 420];
+            const expensesData = [120, 140, 130, 160, 150, 180, 170, 200, 185, 210, 195, 230];
+            const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+            
+            const maxValue = Math.max(...revenueData) * 1.1;
+            const chartWidth = width - padding * 2;
+            const chartHeight = height - padding * 2;
+            
+            // Draw grid lines
+            ctx.strokeStyle = 'rgba(0, 212, 170, 0.1)';
+            ctx.lineWidth = 1;
+            
+            for (let i = 0; i <= 5; i++) {
+                const y = padding + (chartHeight / 5) * i;
+                ctx.beginPath();
+                ctx.moveTo(padding, y);
+                ctx.lineTo(width - padding, y);
+                ctx.stroke();
+                
+                // Y-axis labels
+                ctx.fillStyle = '#6b6b78';
+                ctx.font = '11px Inter';
+                ctx.textAlign = 'right';
+                const value = Math.round(maxValue - (maxValue / 5) * i);
+                ctx.fillText('$' + value + 'K', padding - 10, y + 4);
+            }
+            
+            // Draw X-axis labels
+            ctx.textAlign = 'center';
+            months.forEach((month, i) => {
+                const x = padding + (chartWidth / (months.length - 1)) * i;
+                ctx.fillText(month, x, height - 20);
+            });
+            
+            // Function to draw smooth curve
+            function drawCurve(data, color, gradient) {
+                ctx.beginPath();
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                
+                data.forEach((value, i) => {
+                    const x = padding + (chartWidth / (data.length - 1)) * i;
+                    const y = padding + chartHeight - (value / maxValue) * chartHeight;
+                    
+                    if (i === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        const prevX = padding + (chartWidth / (data.length - 1)) * (i - 1);
+                        const prevY = padding + chartHeight - (data[i - 1] / maxValue) * chartHeight;
+                        const cpX = (prevX + x) / 2;
+                        ctx.bezierCurveTo(cpX, prevY, cpX, y, x, y);
+                    }
+                });
+                
+                ctx.stroke();
+                
+                // Draw area fill
+                const lastX = padding + chartWidth;
+                const lastY = padding + chartHeight - (data[data.length - 1] / maxValue) * chartHeight;
+                ctx.lineTo(lastX, padding + chartHeight);
+                ctx.lineTo(padding, padding + chartHeight);
+                ctx.closePath();
+                
+                const areaGradient = ctx.createLinearGradient(0, padding, 0, height - padding);
+                areaGradient.addColorStop(0, gradient);
+                areaGradient.addColorStop(1, 'transparent');
+                ctx.fillStyle = areaGradient;
+                ctx.fill();
+            }
+            
+            // Draw revenue line
+            drawCurve(revenueData, '#00d4aa', 'rgba(0, 212, 170, 0.2)');
+            
+            // Draw expenses line
+            drawCurve(expensesData, '#6b6b78', 'rgba(107, 107, 120, 0.1)');
+            
+            // Draw data points for revenue
+            revenueData.forEach((value, i) => {
+                const x = padding + (chartWidth / (revenueData.length - 1)) * i;
+                const y = padding + chartHeight - (value / maxValue) * chartHeight;
+                
+                ctx.beginPath();
+                ctx.arc(x, y, 5, 0, Math.PI * 2);
+                ctx.fillStyle = '#00d4aa';
+                ctx.fill();
+                ctx.strokeStyle = '#0a0a0f';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            });
+        }
+
+        // Initialize chart
+        drawMainChart();
+        
+        // Redraw on resize
+        window.addEventListener('resize', drawMainChart);
+
+        /* ============================================
+           FINANCIAL ANALYSIS MODULE
+           ============================================ */
+        const financialForm = document.getElementById('financialForm');
+        const resultsContent = document.getElementById('resultsContent');
+
+        financialForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const revenue = parseFloat(document.getElementById('monthlyRevenue').value) || 0;
+            const expenses = parseFloat(document.getElementById('monthlyExpenses').value) || 0;
+            const fixedCosts = parseFloat(document.getElementById('fixedCosts').value) || 0;
+            const variableCosts = parseFloat(document.getElementById('variableCosts').value) || 0;
+            const debt = parseFloat(document.getElementById('currentDebt').value) || 0;
+            const growthTarget = parseFloat(document.getElementById('growthTarget').value) || 0;
+            
+            // Calculate metrics
+            const netProfit = revenue - expenses;
+            const profitMargin = revenue > 0 ? ((netProfit / revenue) * 100).toFixed(1) : 0;
+            const breakEven = fixedCosts / (1 - (variableCosts / revenue));
+            const projectedRevenue = revenue * (1 + growthTarget / 100);
+            const debtToIncome = revenue > 0 ? ((debt / (revenue * 12)) * 100).toFixed(1) : 0;
+            
+            // Generate AI recommendation
+            let recommendation = '';
+            if (profitMargin < 10) {
+                recommendation = 'Su margen de utilidad es bajo. Recomendamos revisar la estructura de costos y buscar eficiencias operativas. Considere renegociar con proveedores y optimizar procesos.';
+            } else if (profitMargin < 20) {
+                recommendation = 'Su margen es aceptable pero hay espacio para mejora. Enfoque en incrementar ingresos mediante expansion de mercado o desarrollo de nuevos productos.';
+            } else {
+                recommendation = 'Excelente margen de utilidad. Recomendamos reinvertir utilidades en crecimiento sostenible y considerar diversificacion de fuentes de ingreso.';
+            }
+            
+            if (debtToIncome > 30) {
+                recommendation += ' ALERTA: Su nivel de deuda es elevado. Priorice la reduccion de pasivos antes de nuevas inversiones.';
+            }
+            
+            // Render results with animation
+            resultsContent.innerHTML = `
+                <div class="result-item slide-up" style="animation-delay: 0.1s">
+                    <span class="result-label">Utilidad Neta Mensual</span>
+                    <span class="result-value ${netProfit >= 0 ? 'positive' : 'negative'}">$${netProfit.toLocaleString()}</span>
+                </div>
+                <div class="result-item slide-up" style="animation-delay: 0.2s">
+                    <span class="result-label">Margen de Utilidad</span>
+                    <span class="result-value ${profitMargin >= 15 ? 'positive' : ''}">${profitMargin}%</span>
+                </div>
+                <div class="result-item slide-up" style="animation-delay: 0.3s">
+                    <span class="result-label">Punto de Equilibrio</span>
+                    <span class="result-value">$${isFinite(breakEven) ? breakEven.toLocaleString() : 'N/A'}</span>
+                </div>
+                <div class="result-item slide-up" style="animation-delay: 0.4s">
+                    <span class="result-label">Ingresos Proyectados (${growthTarget}%)</span>
+                    <span class="result-value positive">$${projectedRevenue.toLocaleString()}</span>
+                </div>
+                <div class="result-item slide-up" style="animation-delay: 0.5s">
+                    <span class="result-label">Ratio Deuda/Ingresos</span>
+                    <span class="result-value ${debtToIncome > 30 ? 'negative' : ''}">${debtToIncome}%</span>
+                </div>
+                <div class="ai-recommendation slide-up" style="animation-delay: 0.6s">
+                    <div class="recommendation-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                        <span>Recomendacion de BAES AI</span>
+                    </div>
+                    <p class="recommendation-text">${recommendation}</p>
+                </div>
+            `;
+        });
+
+        /* ============================================
+           STRATEGIES MODULE
+           ============================================ */
+        const sectorItems = document.querySelectorAll('.sector-item');
+        const strategiesGrid = document.getElementById('strategiesGrid');
+        const sectorTitle = document.getElementById('sectorTitle');
+
+        // Strategies database
+        const strategiesDB = {
+            technology: {
+                title: 'Tecnologia',
+                strategies: [
+                    { title: 'Transformacion Digital', desc: 'Implemente soluciones cloud-native para escalar operaciones sin incrementar costos fijos significativamente.', impact: 'Alto Impacto' },
+                    { title: 'Desarrollo Agil', desc: 'Adopte metodologias Scrum/Kanban para reducir tiempo de entrega de productos en un 40%.', impact: 'Medio Impacto' },
+                    { title: 'Ciberseguridad Proactiva', desc: 'Invierta en seguridad preventiva. El costo de prevencion es 10x menor que el de remediacion.', impact: 'Critico' },
+                    { title: 'IA y Automatizacion', desc: 'Integre soluciones de ML para optimizar procesos de soporte y analisis de datos.', impact: 'Alto Impacto' }
+                ]
+            },
+            retail: {
+                title: 'Retail',
+                strategies: [
+                    { title: 'Omnicanalidad', desc: 'Integre canales fisicos y digitales para ofrecer experiencia unificada al cliente.', impact: 'Alto Impacto' },
+                    { title: 'Gestion de Inventario', desc: 'Implemente sistemas predictivos para reducir stockouts y sobreinventario.', impact: 'Medio Impacto' },
+                    { title: 'Fidelizacion', desc: 'Desarrolle programa de lealtad con beneficios personalizados basados en comportamiento.', impact: 'Alto Impacto' },
+                    { title: 'Experiencia en Tienda', desc: 'Innove el punto de venta con tecnologia que enriquezca la experiencia del cliente.', impact: 'Medio Impacto' }
+                ]
+            },
+            manufacturing: {
+                title: 'Manufactura',
+                strategies: [
+                    { title: 'Industria 4.0', desc: 'Implemente IoT y sensores para monitoreo en tiempo real de lineas de produccion.', impact: 'Critico' },
+                    { title: 'Lean Manufacturing', desc: 'Adopte principios lean para eliminar desperdicios y optimizar flujos de trabajo.', impact: 'Alto Impacto' },
+                    { title: 'Mantenimiento Predictivo', desc: 'Use analytics para predecir fallas de equipos antes de que ocurran.', impact: 'Alto Impacto' },
+                    { title: 'Sustentabilidad', desc: 'Reduzca huella de carbono. Clientes y reguladores lo demandan cada vez mas.', impact: 'Medio Impacto' }
+                ]
+            },
+            services: {
+                title: 'Servicios',
+                strategies: [
+                    { title: 'Personalizacion', desc: 'Adapte servicios a necesidades especificas de cada segmento de clientes.', impact: 'Alto Impacto' },
+                    { title: 'Capacitacion Continua', desc: 'Invierta en desarrollo de talento para mantener ventaja competitiva.', impact: 'Critico' },
+                    { title: 'Automatizacion de Procesos', desc: 'Libere tiempo del equipo automatizando tareas repetitivas con RPA.', impact: 'Alto Impacto' },
+                    { title: 'Medicion de Satisfaccion', desc: 'Implemente NPS y encuestas continuas para mejora constante.', impact: 'Medio Impacto' }
+                ]
+            },
+            finance: {
+                title: 'Finanzas',
+                strategies: [
+                    { title: 'Digitalizacion Bancaria', desc: 'Ofrezca servicios completamente digitales para captar segmento millennial.', impact: 'Critico' },
+                    { title: 'Gestion de Riesgos', desc: 'Implemente modelos avanzados de scoring crediticio con machine learning.', impact: 'Alto Impacto' },
+                    { title: 'Cumplimiento Regulatorio', desc: 'Automatice procesos de compliance para reducir riesgo de sanciones.', impact: 'Critico' },
+                    { title: 'Open Banking', desc: 'Prepare infraestructura para integraciones con terceros via APIs.', impact: 'Alto Impacto' }
+                ]
+            }
+        };
+
+        // Load strategies for selected sector
+        function loadStrategies(sector) {
+            const data = strategiesDB[sector];
+            sectorTitle.textContent = `Estrategias para ${data.title}`;
+            
+            strategiesGrid.innerHTML = data.strategies.map((strategy, index) => `
+                <div class="strategy-card slide-up" style="animation-delay: ${0.1 * (index + 1)}s">
+                    <div class="strategy-number">0${index + 1}</div>
+                    <h4 class="strategy-title">${strategy.title}</h4>
+                    <p class="strategy-desc">${strategy.desc}</p>
+                    <span class="strategy-impact">${strategy.impact}</span>
+                </div>
+            `).join('');
+        }
+
+        // Initialize with technology sector
+        loadStrategies('technology');
+
+        // Sector selection handler
+        sectorItems.forEach(item => {
+            item.addEventListener('click', () => {
+                sectorItems.forEach(s => s.classList.remove('active'));
+                item.classList.add('active');
+                loadStrategies(item.dataset.sector);
+            });
+        });
+
+        /* ============================================
+           CHART FILTER BUTTONS
+           ============================================ */
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                drawMainChart(); // Redraw with potential new data
+            });
+        });
+
+        /* ============================================
+           ANIMATED COUNTER FOR METRICS
+           ============================================ */
+        function animateValue(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                const current = Math.floor(start + (end - start) * easeOut);
+                element.textContent = '$' + current.toLocaleString();
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Animate metrics on page load
+        setTimeout(() => {
+            animateValue(document.getElementById('revenueValue'), 0, 2847320, 2000);
+            animateValue(document.getElementById('expensesValue'), 0, 1234560, 2000);
+            animateValue(document.getElementById('profitValue'), 0, 1612760, 2000);
+        }, 500);
+
+        /* ============================================
+           KPI PROGRESS ANIMATION
+           ============================================ */
+        const kpiProgressBars = document.querySelectorAll('.kpi-progress-bar');
+        kpiProgressBars.forEach((bar, index) => {
+            setTimeout(() => {
+                bar.style.opacity = '1';
+            }, 300 * (index + 1));
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d23fda515253eff',t:'MTc3MTgyMTA1Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
